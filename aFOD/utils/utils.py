@@ -101,8 +101,8 @@ def get_peaks(sphere, fod_file, mask_file, max_order, n=3, sym=True, f=0.1, min_
                 peaks[x, y, z, 0:3*clean_i.size] = _peaks[clean_i, :].flatten()
                 amplitudes[x, y, z, 0:clean_i.size] = clean_maxima
             else:
-                peaks[x, y, z, 0:3] = _peaks
-                amplitudes[x, y, z, 0] = maxima
+                peaks[x, y, z, 0:3] = _peaks[0, :]
+                amplitudes[x, y, z, 0] = maxima[0]
             
             
 
@@ -156,4 +156,4 @@ def find_maxima(edges, amplitudes, f=0):
 def get_neg_amplitude(p_sph, fod, max_order, sh_coeff, nml):
     p_sh = qbm.get_sh(np.array([p_sph[0]]), np.array([p_sph[1]]), max_order, coeffs=sh_coeff, nml=nml)
 
-    return -np.dot(p_sh, fod)
+    return -np.dot(p_sh, fod).item()
